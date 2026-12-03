@@ -17,7 +17,6 @@ jobs:
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
-      # 初始化 MSVC 编译环境，确保编译器可用
 
     - name: Clone CommonLibSSE-NG into _skse_deps
       run: |
@@ -29,8 +28,8 @@ jobs:
         git clone --depth 1 --branch jul2025 https://github.com/microsoft/DirectXTK.git _skse_deps/directxtk
 
     - name: Configure CMake
-      # 关键修复：添加 SPDLOG 的宽字符支持宏，解决 REXLOG.cpp 的编译错误
-      run: cmake -S EnchantmentForge/Plugin -B build -A x64 -DCMAKE_CXX_FLAGS="/DSPDLOG_WCHAR_FILENAMES /DSPDLOG_WCHAR_TO_UTF8_SUPPORT"
+      # 关键修改：添加 -DCMAKE_MSVC_RUNTIME_LIBRARY 确保静态运行时库一致性
+      run: cmake -S EnchantmentForge/Plugin -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded" -DCMAKE_CXX_FLAGS="/DSPDLOG_WCHAR_FILENAMES /DSPDLOG_WCHAR_TO_UTF8_SUPPORT"
 
     - name: Build with CMake
       run: cmake --build build --config Release
