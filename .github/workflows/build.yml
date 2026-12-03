@@ -3,7 +3,7 @@ name: Build EnchantmentForge
 on:
   push:
     branches: [ main, master ]
-  workflow_dispatch: # 允许你在网页上手动点击运行
+  workflow_dispatch:
 
 jobs:
   build:
@@ -12,31 +12,31 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
-      # 注意：这里不需要 submodules，因为依赖会在后面的步骤单独拉取
 
     - name: Setup MSVC Environment
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
-      # 这一步极其关键！它初始化了 MSVC 编译环境，解决了编译器找不到的问题
 
     - name: Clone CommonLibSSE-NG into _skse_deps
       run: |
         git clone --depth 1 --branch ng https://github.com/alandtse/CommonLibSSE-NG.git _skse_deps/commonlibsse-ng
 
+    - name: Clone DirectXMath and DirectXTK
+      run: |
+        git clone --depth 1 --branch apr2025 https://github.com/microsoft/DirectXMath.git _skse_deps/DirectXMath
+        git clone --depth 1 --branch jul2025 https://github.com/microsoft/DirectXTK.git _skse_deps/directxtk
+
     - name: Configure CMake
-      # -S 指定源码目录 (Plugin 文件夹)，-B 指定构建目录 (build)
       run: cmake -S EnchantmentForge/Plugin -B build -A x64
 
     - name: Build with CMake
-      # 编译 Release 版本
       run: cmake --build build --config Release
 
     - name: Upload Compiled DLL
       uses: actions/upload-artifact@v4
       with:
         name: EnchantmentForge-Compiled-DLL
-        # 直接提取编译生成的 DLL 和 PDB
         path: |
           build/Release/EnchantmentForge.dll
           build/Release/EnchantmentForge.pdb
