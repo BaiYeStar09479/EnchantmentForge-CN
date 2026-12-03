@@ -6,10 +6,8 @@ project(
     LANGUAGES CXX
 )
 
-# ★★★ 关键修复：全局注入 spdlog 宽字符支持宏 ★★★
-# 必须在 FetchContent 和 include 之前定义，以便 CommonLibSSE-NG 也能继承
+# ★★★ 关键修复：只保留宽字符到 UTF-8 的转换支持，移除导致冲突的 SPDLOG_WCHAR_FILENAMES ★★★
 add_compile_definitions(SPDLOG_WCHAR_TO_UTF8_SUPPORT)
-add_compile_definitions(SPDLOG_WCHAR_FILENAMES)
 
 # ★★★ 防止导出依赖死锁报错 ★★★
 set(CMAKE_SKIP_INSTALL_RULES ON)
@@ -64,6 +62,9 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(fmt)
 
 set(SPDLOG_FMT_EXTERNAL ON CACHE BOOL "" FORCE)
+
+# ★★★ 关键：让 spdlog 在构建时开启宽字符支持，它会自动将宏传递给链接它的目标 ★★★
+set(SPDLOG_WCHAR_SUPPORT ON CACHE BOOL "" FORCE)
 
 FetchContent_Declare(
     spdlog
