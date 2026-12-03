@@ -107,7 +107,7 @@ namespace EF::UI
             float   basePx = 13.0f; // ProggyClean's native size
             if (!EqualsIgnoreCaseAscii(fontPath, "default") && GetFileAttributesA(fontPath.c_str()) != INVALID_FILE_ATTRIBUTES)
             {
-                font = io.Fonts->AddFontFromFileTTF(fontPath.c_str(), cfg.fontSize * scale);
+                font = io.Fonts->AddFontFromFileTTF(fontPath.c_str(), cfg.fontSize * scale, nullptr, io.Fonts->GetGlyphRangesChineseFull());
                 if (font)
                     basePx = cfg.fontSize;
             }
