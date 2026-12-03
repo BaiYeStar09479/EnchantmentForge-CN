@@ -1,4 +1,4 @@
-// ===========================================================================
+﻿// ===========================================================================
 // ForgeWindow.cpp
 // Dear ImGui window for Enchantment Forge:
 //   - Base Item Selector:
@@ -508,9 +508,7 @@ namespace EF::UI
         else
         {
             ImGui::SameLine();
-            ImGui::TextColored(Color::kSubText, " <空 - 点击下方任意兼容的附魔进行分配>"
-
-);
+            ImGui::TextColored(Color::kSubText, " <空 - 点击下方任意兼容的附魔进行分配>");
         }
 
         ImGui::EndChild();
@@ -657,9 +655,7 @@ namespace EF::UI
 
     static void DrawPresetsRow(ForgeState& state)
     {
-        if (!ImGui::CollapsingHeader("预设 (保存/加载附魔组合)"
-
-))
+        if (!ImGui::CollapsingHeader("预设 (保存/加载附魔组合)"))
             return;
 
         // The game thread replaces presetNames when saving/deleting; hold the lock while we read it.
@@ -669,9 +665,7 @@ namespace EF::UI
 
         const char* current = (state.selectedPreset >= 0 && state.selectedPreset < static_cast<int>(state.presetNames.size()))
             ? state.presetNames[state.selectedPreset].c_str()
-            : (state.presetNames.empty() ? "<尚未保存任何预设>"
-
- : "<choose a preset>");
+            : (state.presetNames.empty() ? "<尚未保存任何预设>" : "<choose a preset>");
 
         ImGui::SetNextItemWidth(avail * 0.45f);
         if (ImGui::BeginCombo("##presetCombo", current))
@@ -692,18 +686,14 @@ namespace EF::UI
         const bool hasSelection = state.selectedPreset >= 0 && state.selectedPreset < static_cast<int>(state.presetNames.size());
         ImGui::SameLine();
         ImGui::BeginDisabled(!hasSelection);
-        if (ImGui::Button("加载"
-
-))
+        if (ImGui::Button("加载"))
         {
             state.pendingPresetName = state.presetNames[state.selectedPreset];
             state.pendingPresetOp   = ForgeState::PresetOp::Load;
             DispatchBridgeTask();
         }
         ImGui::SameLine();
-        if (ImGui::Button("删除"
-
-))
+        if (ImGui::Button("删除"))
         {
             state.pendingPresetName = state.presetNames[state.selectedPreset];
             state.pendingPresetOp   = ForgeState::PresetOp::Delete;
@@ -712,17 +702,11 @@ namespace EF::UI
         ImGui::EndDisabled();
 
         ImGui::SetNextItemWidth(avail * 0.45f);
-        ImGui::InputTextWithHint("##presetName", "预设名称 (例如: 法师长袍, 弓箭手套装)..."
-
-
-
-,
+        ImGui::InputTextWithHint("##presetName", "预设名称 (例如: 法师长袍, 弓箭手套装)...",
                                  state.presetNameBuf, sizeof(state.presetNameBuf));
         ImGui::SameLine();
         ImGui::BeginDisabled(state.presetNameBuf[0] == '\0' || state.ActiveSlotCount() == 0);
-        if (ImGui::Button("保存当前槽位"
-
-))
+        if (ImGui::Button("保存当前槽位"))
         {
             state.pendingPresetName = state.presetNameBuf;
             state.pendingPresetOp   = ForgeState::PresetOp::Save;
@@ -764,7 +748,7 @@ namespace EF::UI
 
         ImGui::TextColored(Color::kAccent, "%s", shownName.c_str());
         ImGui::SameLine();
-        ImGui::TextColored(Color::kSubText, inPlace ? "  - replaces the enchantment on your equipped item" : "  - new item added to your inventory");
+        ImGui::TextColored(Color::kSubText, inPlace ? "  - 替换你已装备物品上的附魔" : "  - 新物品将添加至你的背包");
 
         // Effects
         int shown = 0;
