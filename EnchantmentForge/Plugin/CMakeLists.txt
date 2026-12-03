@@ -6,7 +6,12 @@ project(
     LANGUAGES CXX
 )
 
-# ★★★ 新增这一行：告诉 CMake 忽略所有 install() 规则，避免导出依赖死锁报错 ★★★
+# ★★★ 关键修复：全局注入 spdlog 宽字符支持宏 ★★★
+# 必须在 FetchContent 和 include 之前定义，以便 CommonLibSSE-NG 也能继承
+add_compile_definitions(SPDLOG_WCHAR_TO_UTF8_SUPPORT)
+add_compile_definitions(SPDLOG_WCHAR_FILENAMES)
+
+# ★★★ 防止导出依赖死锁报错 ★★★
 set(CMAKE_SKIP_INSTALL_RULES ON)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -48,8 +53,8 @@ target_include_directories(imgui PUBLIC
 # 2. Fetch spdlog & rapidcsv (Dependencies for CommonLibSSE-NG)
 # -----------------------------------------------------------------------
 set(SPDLOG_INSTALL OFF CACHE BOOL "" FORCE)
-set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE)
 
+# 拉取外部 fmt，解决 spdlog 自带 fmt 与 CommonLibSSE-NG 的版本冲突
 FetchContent_Declare(
     fmt
     GIT_REPOSITORY https://github.com/fmtlib/fmt.git
@@ -72,8 +77,6 @@ file(WRITE "${CMAKE_BINARY_DIR}/cmake-find/spdlogConfig.cmake" "
 set(spdlog_FOUND TRUE)
 ")
 list(APPEND CMAKE_PREFIX_PATH "${CMAKE_BINARY_DIR}/cmake-find")
-
-# Note: Removed manual install(TARGETS spdlog...) to prevent export errors.
 
 FetchContent_Declare(
     rapidcsv
