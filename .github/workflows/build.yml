@@ -28,7 +28,7 @@ jobs:
         git clone --depth 1 --branch jul2025 https://github.com/microsoft/DirectXTK.git _skse_deps/directxtk
 
     - name: Configure CMake
-      run: cmake -S EnchantmentForge/Plugin -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded" -DCMAKE_CXX_FLAGS="/DSPDLOG_WCHAR_FILENAMES /DSPDLOG_WCHAR_TO_UTF8_SUPPORT"
+      run: cmake -S EnchantmentForge/Plugin -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded" -DCMAKE_CXX_FLAGS="/DSPDLOG_WCHAR_TO_UTF8_SUPPORT"
 
     - name: Build with CMake
       # 恢复最基础的构建命令，避免与底层 MSBuild 冲突

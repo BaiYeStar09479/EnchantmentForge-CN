@@ -45,6 +45,8 @@ target_include_directories(imgui PUBLIC
 # 2. Fetch spdlog & rapidcsv (Dependencies for CommonLibSSE-NG)
 # -----------------------------------------------------------------------
 set(SPDLOG_INSTALL ON CACHE BOOL "" FORCE)
+set(SPDLOG_FMT_EXTERNAL OFF CACHE BOOL "" FORCE)
+set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE)
 FetchContent_Declare(
     spdlog
     GIT_REPOSITORY https://github.com/gabime/spdlog.git
