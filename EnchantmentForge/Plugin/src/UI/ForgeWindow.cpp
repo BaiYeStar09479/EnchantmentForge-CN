@@ -1,4 +1,4 @@
-﻿// ===========================================================================
+﻿﻿// ===========================================================================
 // ForgeWindow.cpp
 // Dear ImGui window for Enchantment Forge:
 //   - Base Item Selector:
@@ -54,34 +54,34 @@ namespace EF::UI
     }
 
     static const char* kItemCategoryNames[] = {
-        "All Categories",
-        "Swords (1H)",
-        "Daggers",
-        "War Axes (1H)",
-        "Maces (1H)",
-        "Greatswords (2H)",
-        "Battleaxes & Warhammers (2H)",
-        "Bows",
-        "Crossbows",
-        "Staves",
-        "Body Armor / Cuirass",
-        "Helmets & Hoods",
-        "Gauntlets & Gloves",
-        "Boots & Shoes",
-        "Shields",
-        "Rings",
-        "Amulets & Necklaces",
-        "Cloaks, Backpacks & Accessories"
+        "所有分类",
+        "单手剑",
+        "匕首",
+        "单手战斧",
+        "单手锤",
+        "双手剑",
+        "双手斧/战锤",
+        "弓",
+        "弩",
+        "法杖",
+        "身体护甲",
+        "头盔/兜帽",
+        "护手/手套",
+        "靴子/鞋子",
+        "盾牌",
+        "戒指",
+        "项链/护符",
+        "披风、背包及饰品"
     };
 
     static const char* kEffectCategoryNames[] = {
-        "All Compatible Enchantments (Traditional + In-Game)",
-        "Traditional Weapon Enchantments",
-        "Traditional Armor Stats & Regen",
-        "Traditional Armor Skills (Combat / Magic / Crafting / Stealth)",
-        "Traditional Resistances & Utility (Muffle / Waterbreathing / etc.)",
-        "Special Abilities (Speed / Cooldowns)",
-        "All Loaded In-Game & Modded Enchantments"
+        "所有兼容附魔 (传统 + 游戏内)",
+        "传统武器附魔",
+        "传统护甲属性与恢复",
+        "传统护甲技能 (战斗/魔法/锻造/潜行)",
+        "传统抗性与实用效果 (消音/水下呼吸等)",
+        "特殊能力 (速度/冷却)",
+        "所有已加载的游戏内及模组附魔"
     };
 
 
@@ -93,7 +93,7 @@ namespace EF::UI
         {
             ImGui::TextColored(Color::kAccent, "  当前:  %s  [%s]",
                 state.targetBaseName.c_str(),
-                state.targetIsWeapon ? "WEAPON" : "ARMOR / JEWELRY");
+                state.targetIsWeapon ? "武器" : "护甲 / 首饰");
         }
         else
         {
@@ -197,7 +197,7 @@ namespace EF::UI
                     filtered.push_back(&item);
                 }
 
-                ImGui::TextColored(Color::kSubText, "Showing %zu matching items (click any item to select):", filtered.size());
+                ImGui::TextColored(Color::kSubText, "显示 %zu 个匹配物品 (点击任意物品进行选择):", filtered.size());
 
                 ImGui::BeginChild("##ItemBrowserList", { 0.f, S(165.f) }, true);
                 ImGuiListClipper clipper;
@@ -228,12 +228,12 @@ namespace EF::UI
                             state.targetHasBaseEnchantment = ci->hasBaseEnchant;
                             if (cleared > 0)
                             {
-                                state.SetResult("Selected " + ci->name + " (cleared " +
-                                    std::to_string(cleared) + " incompatible enchantment slot(s)).");
+                                state.SetResult("已选择 " + ci->name + " (清除了 " +
+                                    std::to_string(cleared) + " 个不兼容的附魔槽位)。");
                             }
                             else
                             {
-                                state.SetResult("Selected item: " + ci->name);
+                                state.SetResult("已选择物品: " + ci->name);
                             }
                         }
                         ImGui::PopID();
@@ -322,12 +322,12 @@ namespace EF::UI
                             int cleared = state.EnforceTargetType(item.isWeapon);
                             if (cleared > 0)
                             {
-                                state.SetResult("Selected equipped: " + item.name +
-                                    " (cleared " + std::to_string(cleared) + " incompatible slot(s)).");
+                                state.SetResult("已选择装备: " + item.name +
+                                    " (清除了 " + std::to_string(cleared) + " 个不兼容槽位)。");
                             }
                             else
                             {
-                                state.SetResult("Selected equipped: " + item.name);
+                                state.SetResult("已选择装备: " + item.name);
                             }
                         }
                         if (isSelected)
@@ -349,9 +349,9 @@ namespace EF::UI
                         ImGui::SameLine();
                         // Type badge
                         if (item.isWeapon)
-                            ImGui::TextColored(ImVec4(1.00f, 0.45f, 0.35f, 1.00f), "[Weapon]");
+                            ImGui::TextColored(ImVec4(1.00f, 0.45f, 0.35f, 1.00f), "[武器]");
                         else
-                            ImGui::TextColored(ImVec4(0.50f, 0.90f, 0.50f, 1.00f), "[Armor/Accessory]");
+                            ImGui::TextColored(ImVec4(0.50f, 0.90f, 0.50f, 1.00f), "[护甲/饰品]");
 
                         ImGui::SameLine();
                         // Plugin source
@@ -360,7 +360,7 @@ namespace EF::UI
                         if (item.isEnchanted && !item.enchantName.empty())
                         {
                             ImGui::SameLine();
-                            ImGui::TextColored(ImVec4(0.85f, 0.65f, 1.00f, 0.90f), "[Ench: %s]", item.enchantName.c_str());
+                            ImGui::TextColored(ImVec4(0.85f, 0.65f, 1.00f, 0.90f), "[附魔: %s]", item.enchantName.c_str());
                             ImGui::SameLine();
                             if (ImGui::SmallButton("提取"))
                             {
@@ -369,7 +369,7 @@ namespace EF::UI
                                 DispatchBridgeTask();
                             }
                             if (ImGui::IsItemHovered())
-                                ImGui::SetTooltip("Copy this item's enchantments into the selected slot (and the next free ones).\nSelect another slot and extract again to combine enchantments.");
+                                ImGui::SetTooltip("将此物品的附魔复制到所选槽位（以及下一个空闲槽位）。\n选择另一个槽位并再次提取以组合附魔。");
                         }
 
                         ImGui::PopID();
@@ -377,7 +377,7 @@ namespace EF::UI
 
                     if (shownCount == 0 && !filter.empty())
                     {
-                        ImGui::TextColored(Color::kSubText, "  No equipped items matched filter '%s'.", filter.c_str());
+                        ImGui::TextColored(Color::kSubText, "  没有已装备物品符合筛选条件 '%s'。", filter.c_str());
                     }
                 }
                 ImGui::EndChild();
@@ -390,8 +390,8 @@ namespace EF::UI
                     {
                         ImGui::BeginTooltip();
                         ImGui::PushTextWrapPos(S(420.f));
-                        ImGui::TextUnformatted("Replaces the enchantment on the item you are wearing. Tempering, poison and other data are kept. "
-                                               "Its old enchantment is removed. Leave the name field empty to keep its current name.");
+                        ImGui::TextUnformatted("替换你当前穿戴物品上的附魔。锻造等级、毒药和其他数据将被保留。 "
+                                               "其旧的附魔将被移除。将名称字段留空以保留其当前名称。");
                         ImGui::PopTextWrapPos();
                         ImGui::EndTooltip();
                     }
@@ -412,17 +412,17 @@ namespace EF::UI
                         }
                     };
 
-                    capBtn("Right Hand Weapon", 0); ImGui::SameLine();
-                    capBtn("Left Hand / Shield",1); ImGui::SameLine();
-                    capBtn("Body Armor",        2);
+                    capBtn("右手武器", 0); ImGui::SameLine();
+                    capBtn("左手 / 盾牌",1); ImGui::SameLine();
+                    capBtn("身体护甲",        2);
 
-                    capBtn("Helmet / Hood",     3); ImGui::SameLine();
-                    capBtn("Ring (Right Hand)", 4); ImGui::SameLine();
-                    capBtn("Amulet",            5);
+                    capBtn("头盔 / 兜帽",     3); ImGui::SameLine();
+                    capBtn("戒指 (右手)", 4); ImGui::SameLine();
+                    capBtn("项链",            5);
 
-                    capBtn("Gauntlets / Gloves",6); ImGui::SameLine();
-                    capBtn("Boots / Shoes",     7); ImGui::SameLine();
-                    capBtn("Equipped Shield",   8);
+                    capBtn("护手 / 手套",6); ImGui::SameLine();
+                    capBtn("靴子 / 鞋子",     7); ImGui::SameLine();
+                    capBtn("已装备盾牌",   8);
                 }
 
                 ImGui::EndTabItem();
@@ -476,7 +476,7 @@ namespace EF::UI
             if (slot.noMagnitude)
             {
                 ImGui::AlignTextToFramePadding();
-                ImGui::TextColored(Color::kSubText, "No power setting (on/off effect)");
+                ImGui::TextColored(Color::kSubText, "无强度设置 (开关效果)");
             }
             else
             {
@@ -494,7 +494,7 @@ namespace EF::UI
             else if (slot.noMagnitude)
             {
                 ImGui::SameLine();
-                ImGui::TextColored(Color::kSubText, "  |  Constant while equipped");
+                ImGui::TextColored(Color::kSubText, "  |  装备时常驻");
             }
             state.ClampSlot(slot);
 
@@ -590,7 +590,7 @@ namespace EF::UI
                 }
                 else
                 {
-                    snprintf(line, sizeof(line), "%s   [%s | Default: %.0f]",
+                    snprintf(line, sizeof(line), "%s   [%s | 默认值: %.0f]",
                              ce->name.c_str(),
                              ce->sourceInfo.c_str(),
                              ce->defaultMag);
@@ -635,8 +635,8 @@ namespace EF::UI
                     ImGui::BeginTooltip();
                     ImGui::PushTextWrapPos(S(420.f));
                     ImGui::TextColored(Color::kAccent, "%s", ce->name.c_str());
-                    ImGui::TextColored(Color::kSubText, "Type: %s  |  Source: %s",
-                        ce->isWeapon ? "Weapon (On-Hit)" : "Armor & Jewelry (Constant Effect)",
+                    ImGui::TextColored(Color::kSubText, "类型: %s  |  来源: %s",
+                        ce->isWeapon ? "武器 (击中时)" : "护甲与首饰 (常驻效果)",
                         ce->sourceInfo.c_str());
                     if (!formattedDesc.empty())
                     {
@@ -665,7 +665,7 @@ namespace EF::UI
 
         const char* current = (state.selectedPreset >= 0 && state.selectedPreset < static_cast<int>(state.presetNames.size()))
             ? state.presetNames[state.selectedPreset].c_str()
-            : (state.presetNames.empty() ? "<尚未保存任何预设>" : "<choose a preset>");
+            : (state.presetNames.empty() ? "<尚未保存任何预设>" : "<选择一个预设>");
 
         ImGui::SetNextItemWidth(avail * 0.45f);
         if (ImGui::BeginCombo("##presetCombo", current))
@@ -713,7 +713,7 @@ namespace EF::UI
             DispatchBridgeTask();
         }
         ImGui::EndDisabled();
-        ImGui::TextColored(Color::kSubText, "Saving with an existing name overwrites it. File: Data/SKSE/Plugins/EnchantmentForge_Presets.ini");
+        ImGui::TextColored(Color::kSubText, "使用现有名称保存将覆盖它。文件路径: Data/SKSE/Plugins/EnchantmentForge_Presets.ini");
         ImGui::Spacing();
     }
 
@@ -733,18 +733,18 @@ namespace EF::UI
         if (state.customItemName[0] != '\0')
             shownName = state.customItemName;
         else if (inPlace)
-            shownName = "(keeps its current name)";
+            shownName = "(保留当前名称)";
         else if (state.rollRandomOnForge && state.randomCategoryMode != ItemCategory::All)
-            shownName = "<random item> [Forged]";
+            shownName = "<随机物品> [已锻造]";
         else if (state.targetBaseFormID != 0)
         {
             shownName = state.targetBaseName;
             auto paren = shownName.rfind(" (");
             if (paren != std::string::npos) shownName.erase(paren);
-            shownName += " [Forged]";
+            shownName += " [已锻造]";
         }
         else
-            shownName = "<no item selected>";
+            shownName = "<未选择物品>";
 
         ImGui::TextColored(Color::kAccent, "%s", shownName.c_str());
         ImGui::SameLine();
@@ -768,9 +768,9 @@ namespace EF::UI
 
         // Warnings
         if (state.HasDuplicateEffects())
-            ImGui::TextColored(Color::kDanger, "! The same effect is in more than one slot. Duplicates usually don't stack, so combine them into one stronger slot.");
+            ImGui::TextColored(Color::kDanger, "! 相同的效果存在于多个槽位中。重复效果通常不会叠加，请将它们合并到一个更强的槽位中。");
         if (state.targetHasBaseEnchantment && state.targetBaseFormID != 0)
-            ImGui::TextColored(Color::kDanger, "! This item already has a built-in enchantment, which may stay active alongside the new one.");
+            ImGui::TextColored(Color::kDanger, "! 此物品已带有内置附魔，它可能会与新附魔同时生效。");
 
         // Earned Mode cost
         if (state.config.earnedMode)
@@ -780,23 +780,23 @@ namespace EF::UI
             const bool okGems = state.playerFilledSoulGems >= cost.soulGems;
             ImGui::Text("消耗:");
             ImGui::SameLine();
-            ImGui::TextColored(okGold ? Color::kSuccess : Color::kDanger, "%d gold (you have %d)", cost.gold, state.playerGold);
+            ImGui::TextColored(okGold ? Color::kSuccess : Color::kDanger, "%d 金币 (你有 %d)", cost.gold, state.playerGold);
             ImGui::SameLine();
-            ImGui::TextColored(okGems ? Color::kSuccess : Color::kDanger, " + %d filled soul gem(s) (you have %d)", cost.soulGems, state.playerFilledSoulGems);
-            ImGui::TextColored(Color::kSubText, "Higher power, longer duration and higher charge cost more. Smallest souls are used first; Azura's Star and the Black Star are never consumed.");
+            ImGui::TextColored(okGems ? Color::kSuccess : Color::kDanger, " + %d 个充满的灵魂石 (你有 %d)", cost.soulGems, state.playerFilledSoulGems);
+            ImGui::TextColored(Color::kSubText, "更高的强度、更长的持续时间和更高的充能消耗更多。优先使用最小的灵魂；阿祖拉之星和黑暗之星永远不会被消耗。");
         }
         if (state.config.balancedMode)
         {
             if (state.config.balancedSkillScaling)
-                ImGui::TextColored(Color::kSubText, "Balanced Mode: power is capped at %.2fx each effect's normal strength (grows with your Enchanting skill, now %.0f).",
+                ImGui::TextColored(Color::kSubText, "平衡模式: 强度上限为每个效果正常强度的 %.2fx (随你的附魔技能增长，当前 %.0f)。",
                                    state.BalancedMultiplierNow(), state.playerEnchantSkill);
             else
-                ImGui::TextColored(Color::kSubText, "Balanced Mode: power is capped at %.1fx each effect's normal strength.", state.config.balancedMultiplier);
+                ImGui::TextColored(Color::kSubText, "平衡模式: 强度上限为每个效果正常强度的 %.1fx。", state.config.balancedMultiplier);
         }
         if (state.config.earnedMode && state.config.costSkillScaling)
-            ImGui::TextColored(Color::kSubText, "Earned Mode cost x%.2f from your Enchanting skill (%.0f): higher skill, lower cost.", state.CostSkillFactor(), state.playerEnchantSkill);
+            ImGui::TextColored(Color::kSubText, "赚取模式成本 x%.2f 来自于你的附魔技能 (%.0f): 技能越高，成本越低。", state.CostSkillFactor(), state.playerEnchantSkill);
         if (state.config.grantEnchantingXP)
-            ImGui::TextColored(Color::kSubText, "Grants %.0f Enchanting XP per enchantment.", state.config.xpPerEnchantment);
+            ImGui::TextColored(Color::kSubText, "每次附魔给予 %.0f 点附魔经验。", state.config.xpPerEnchantment);
 
         ImGui::PopTextWrapPos();
         ImGui::Unindent(S(8.f));
@@ -845,15 +845,15 @@ namespace EF::UI
         bool windowOpen = true;
         char windowTitle[128];
         std::snprintf(windowTitle, sizeof(windowTitle),
-                      "  Enchantment Forge  [Press %s or ESC to Close]###EnchantmentForgeWindow",
+                      "  Enchantment Forge  [按 %s 或 ESC 关闭]###EnchantmentForgeWindow",
                       state.toggleKeyName.c_str());
         if (ImGui::Begin(windowTitle, &windowOpen, ImGuiWindowFlags_NoCollapse))
         {
             if (state.config.balancedMode || state.config.earnedMode)
             {
                 std::string modes;
-                if (state.config.balancedMode) modes += "Balanced Mode";
-                if (state.config.earnedMode)   modes += modes.empty() ? "Earned Mode (costs gold + soul gems)" : "  |  Earned Mode (costs gold + soul gems)";
+                if (state.config.balancedMode) modes += "平衡模式";
+                if (state.config.earnedMode)   modes += modes.empty() ? "赚取模式 (消耗金币和灵魂石)" : "  |  赚取模式 (消耗金币和灵魂石)";
                 ImGui::TextColored(Color::kSubText, "%s", modes.c_str());
             }
 
@@ -885,7 +885,7 @@ namespace EF::UI
             float avail = ImGui::GetContentRegionAvail().x;
             ImGui::SetNextItemWidth(avail * 0.42f);
             ImGui::InputTextWithHint("##customName",
-                                     state.replaceEquipped && state.targetFromEquipped ? "New name (optional, empty keeps current name)..." : "自定义物品名称 (可选)...",
+                                     state.replaceEquipped && state.targetFromEquipped ? "新名称 (可选，留空则保持当前名称)..." : "自定义物品名称 (可选)...",
                                      state.customItemName, sizeof(state.customItemName));
             if (!state.targetHasType || state.targetIsWeapon)
             {
@@ -893,7 +893,7 @@ namespace EF::UI
                 ImGui::SetNextItemWidth(avail * 0.32f);
                 ImGui::SliderFloat("充能", &state.maxCharge, 500.f, 20000.f, "%.0f");
                 if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip("How many hits the weapon lasts before it needs recharging. Higher = more hits (Ctrl+click to type a value).");
+                    ImGui::SetTooltip("武器在需要重新充能前可持续多少击。越高 = 更多击数 (Ctrl+点击可输入数值)。");
             }
 
             // === PREVIEW ===
@@ -933,7 +933,7 @@ namespace EF::UI
                 else if (activeCount == 0)
                     ImGui::TextColored(Color::kDanger, " * 步骤 3: 点击下方至少 1 个兼容的附魔添加到槽位中。");
                 else
-                    ImGui::TextColored(Color::kDanger, "  * Earned Mode: you need more gold or filled soul gems (see Preview).");
+                    ImGui::TextColored(Color::kDanger, "  * 赚取模式: 你需要更多金币或充满的灵魂石 (见预览)。");
             }
 
             if (!state.lastResultMessage.empty())
