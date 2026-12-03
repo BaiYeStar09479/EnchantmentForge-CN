@@ -12,16 +12,20 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
-      # 因为 CMakeLists 依赖上两级的 _skse_deps，请确保该文件夹已被推送到仓库
+      # 注意：这里不需要 submodules，因为依赖会在后面的步骤单独拉取
 
     - name: Setup MSVC Environment
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
-      # 这一步极其关键！它初始化了 MSVC 编译环境，解决了 build.bat 注释里要求的 Developer Command Prompt 问题
+      # 这一步极其关键！它初始化了 MSVC 编译环境，解决了编译器找不到的问题
+
+    - name: Clone CommonLibSSE-NG into _skse_deps
+      run: |
+        git clone --depth 1 --branch ng https://github.com/alandtse/CommonLibSSE-NG.git _skse_deps/commonlibsse-ng
 
     - name: Configure CMake
-      # -S 指定源码目录 (Plugin 文件夹)， -B 指定构建目录 (build)
+      # -S 指定源码目录 (Plugin 文件夹)，-B 指定构建目录 (build)
       run: cmake -S EnchantmentForge/Plugin -B build -A x64
 
     - name: Build with CMake
@@ -32,5 +36,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: EnchantmentForge-Compiled-DLL
-        # 直接提取编译生成的 DLL
-        path: build/Release/EnchantmentForge.dll
+        # 直接提取编译生成的 DLL 和 PDB
+        path: |
+          build/Release/EnchantmentForge.dll
+          build/Release/EnchantmentForge.pdb
