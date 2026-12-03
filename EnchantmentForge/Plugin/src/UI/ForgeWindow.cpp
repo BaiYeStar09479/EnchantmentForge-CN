@@ -806,15 +806,14 @@ namespace EF::UI
     void __stdcall Render()
     {
         auto& state = ForgeState::Get();
-                // ====== 插入中文字体加载代码 ======
-                static bool isFontLoaded = false;
-                if (!isFontLoaded) {
-                    ImGuiIO& io = ImGui::GetIO();
-                    // 注意：确保 msyh.ttc 在 Data/SKSE/Plugins/ 目录下
-                    ImFont* font = io.Fonts->AddFontFromFileTTF("Data/SKSE/Plugins/msyh.ttc", 20.0f, nullptr, io.Fonts->GetGlyphRangesChineseFull());
-                    if (font) isFontLoaded = true;
-                }
-                // ==================================
+                // ====== 注释掉这段代码，因为与 SMF 框架不兼容 ======
+        // static bool isFontLoaded = false;
+        // if (!isFontLoaded) {
+        //     ImGuiIO& io = ImGui::GetIO();
+        //     ImFont* font = io.Fonts->AddFontFromFileTTF("Data/SKSE/Plugins/msyh.ttc", 20.0f, nullptr, io.Fonts->GetGlyphRangesChineseFull());
+        //     if (font) isFontLoaded = true;
+        // }
+        // ====================================================
 
 #ifndef SMF_COMPAT_PAGE  // the SKSE Menu Framework page draws whenever the framework shows it
         if (!state.menuOpen.load(std::memory_order_relaxed))

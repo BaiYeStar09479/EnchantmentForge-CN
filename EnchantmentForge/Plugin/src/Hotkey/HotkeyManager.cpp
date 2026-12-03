@@ -40,8 +40,8 @@ static void SetGameControls(RE::ControlMap* a_cm, RE::ControlMap::UEFlag a_flags
             rt.storedControls.reset(a_flags);
         }
     }
-    RE::UserEventEnabled ev{ rt.enabledControls, oldState };
-    a_cm->SendEvent(std::addressof(ev));
+    // RE::UserEventEnabled ev{ rt.enabledControls, oldState };
+    // a_cm->SendEvent(std::addressof(ev));
 }
 
 namespace EF
