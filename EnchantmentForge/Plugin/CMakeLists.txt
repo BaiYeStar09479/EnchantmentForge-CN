@@ -44,8 +44,9 @@ target_include_directories(imgui PUBLIC
 # -----------------------------------------------------------------------
 # 2. Fetch spdlog & rapidcsv (Dependencies for CommonLibSSE-NG)
 # -----------------------------------------------------------------------
-set(SPDLOG_INSTALL ON CACHE BOOL "" FORCE)
+set(SPDLOG_INSTALL OFF CACHE BOOL "" FORCE)
 set(SPDLOG_WCHAR_TO_UTF8_SUPPORT ON CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
     fmt
     GIT_REPOSITORY https://github.com/fmtlib/fmt.git
@@ -53,7 +54,9 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(fmt)
+
 set(SPDLOG_FMT_EXTERNAL ON CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
     spdlog
     GIT_REPOSITORY https://github.com/gabime/spdlog.git
@@ -67,8 +70,7 @@ set(spdlog_FOUND TRUE)
 ")
 list(APPEND CMAKE_PREFIX_PATH "${CMAKE_BINARY_DIR}/cmake-find")
 
-# Add spdlog to the CommonLibSSE export set so CMake install() doesn't complain
-install(TARGETS spdlog EXPORT CommonLibSSE-targets)
+# Note: Removed manual install(TARGETS spdlog...) to prevent export errors.
 
 FetchContent_Declare(
     rapidcsv
@@ -114,6 +116,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     CommonLibSSE::CommonLibSSE
     imgui
     spdlog::spdlog
+    $<BUILD_INTERFACE:fmt::fmt>
     d3d11
     dxgi
 )
@@ -150,4 +153,3 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         "${MO2_PLUGIN_DIR}/$<TARGET_FILE_NAME:${PROJECT_NAME}>"
     COMMENT "Deploying EnchantmentForge.dll -> SKSE/Plugins"
 )
-
