@@ -6,6 +6,9 @@ project(
     LANGUAGES CXX
 )
 
+# ★★★ 新增这一行：告诉 CMake 忽略所有 install() 规则，避免导出依赖死锁报错 ★★★
+set(CMAKE_SKIP_INSTALL_RULES ON)
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
